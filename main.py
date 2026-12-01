@@ -213,9 +213,26 @@ def main_page() -> None:
     ui.add_head_html("""
         <style>
             body { background: #f5f7fb; }
+            .q-table {
+                width: 100%;
+                table-layout: fixed;
+            }
+            .q-table th,
+            .q-table td {
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                vertical-align: top;
+            }
             .q-table th { font-weight: 700; background: #e8eef7; }
             .q-table tbody tr { cursor: pointer; }
             .q-table tbody tr:hover { background: #eaf2ff !important; }
+            .procedimento-cell {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                line-height: 1.4;
+            }
         </style>
     """)
 
@@ -242,7 +259,15 @@ def main_page() -> None:
             rows=list_processes(),
             row_key="id",
             pagination={"rowsPerPage": 25},
-        ).classes("w-full")
+        ).classes("w-full overflow-x-hidden")
+        process_table.add_slot(
+            "body-cell-procedimento",
+            """
+            <q-td :props="props">
+                <div class="procedimento-cell">{{ props.value || '—' }}</div>
+            </q-td>
+            """,
+        )
         process_table.add_slot(
             "body-cell-link",
             """
