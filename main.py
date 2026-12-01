@@ -149,14 +149,14 @@ def main_page() -> None:
         nonlocal current_id
         current_id = process["id"] if process else None
         dialog.clear()
-        with dialog, ui.card().classes("w-full max-w-4xl"):
+        with dialog, ui.card().classes("w-full max-w-4xl p-6"): 
             ui.label("Editar processo do Ministério Público" if process else "Adicionar processo").classes("text-h5")
             ui.label("Preencha os dados do procedimento e o link da pasta digitalizada.").classes("text-gray-600 mb-3")
-            with ui.column().classes("w-full gap-2"):
-                fields["pasta"] = ui.input("Pasta", value=str(process.get("pasta", "") if process else "")).props("outlined dense")
-                fields["numero_processo"] = ui.textarea("Nº Processo", value=str(process.get("numero_processo", "") if process else "")).props("outlined autogrow")
-                fields["procedimento"] = ui.textarea("Procedimento", value=str(process.get("procedimento", "") if process else "")).props("outlined autogrow")
-                fields["link"] = ui.input("Pasta do MP Drive", value=str(process.get("link", "") if process else "")).props("outlined dense")
+            with ui.column().classes("w-full gap-3"):
+                fields["pasta"] = ui.input("Pasta", value=str(process.get("pasta", "") if process else "")).props("outlined dense").classes("w-full")
+                fields["numero_processo"] = ui.textarea("Nº Processo", value=str(process.get("numero_processo", "") if process else "")).props("outlined autogrow").classes("w-full")
+                fields["procedimento"] = ui.textarea("Procedimento", value=str(process.get("procedimento", "") if process else "")).props("outlined autogrow").classes("w-full")
+                fields["link"] = ui.input("Pasta do MP Drive", value=str(process.get("link", "") if process else "")).props("outlined dense").classes("w-full")
             with ui.row().classes("w-full justify-between mt-4"):
                 if process:
                     ui.button("Excluir", icon="delete", color="negative", on_click=confirm_delete).props("outline")
